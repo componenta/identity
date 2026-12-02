@@ -29,8 +29,9 @@ final class UuidFactory implements UuidFactoryInterface
     /**
      * Gregorian epoch offset to Unix epoch in 100-nanosecond intervals.
      * From 15 October 1582 to 1 January 1970.
+     * Wide integer literals must be loadable before the constructor checks the platform.
      */
-    private const int GREGORIAN_TO_UNIX_OFFSET = 0x01B21DD213814000;
+    private const GREGORIAN_TO_UNIX_OFFSET = 0x01B21DD213814000;
 
     /**
      * Maximum value of the UUIDv7 12-bit seq/rand_a field.
@@ -48,8 +49,8 @@ final class UuidFactory implements UuidFactoryInterface
     /**
      * Maximum values of the RFC timestamp fields.
      */
-    private const int V7_TIMESTAMP_MAX = 0xFFFFFFFFFFFF;
-    private const int GREGORIAN_TIMESTAMP_MAX = 0x0FFFFFFFFFFFFFFF;
+    private const V7_TIMESTAMP_MAX = 0xFFFFFFFFFFFF;
+    private const GREGORIAN_TIMESTAMP_MAX = 0x0FFFFFFFFFFFFFFF;
 
     /**
      * Last Gregorian timestamp used by v1/v6 generators.

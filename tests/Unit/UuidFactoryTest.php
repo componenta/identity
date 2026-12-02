@@ -12,6 +12,19 @@ use Componenta\Identity\UuidVariant;
 
 covers(UuidFactory::class);
 
+it('keeps UUID values portable across the factory platform boundary', function (): void {
+    $formatted = '018f6d5d-3f7a-7a9b-8c2f-123456789abc';
+    $uuid = Uuid::fromString($formatted);
+    expect(Uuid::fromBytes($uuid->bytes)->toString())->toBe($formatted);
+
+    if (PHP_INT_SIZE < 8) {
+        expect(fn () => new UuidFactory())->toThrow(RuntimeException::class, 'UuidFactory requires 64-bit PHP.');
+        return;
+    }
+
+    expect((new UuidFactory())->fromBytes($uuid->bytes)->toString())->toBe($formatted);
+});
+
 it('generates the version configured at construction', function (UuidGenerationVersion $version, int $expected): void {
     $uuid = (new UuidFactory($version))->generate();
 
