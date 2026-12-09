@@ -76,21 +76,13 @@ jobs:
           php-version: '${{ matrix.php }}'
           coverage: none
           tools: composer:v2
-      # DI 6 is not released yet. The source snapshot is only a consumer
-      # verification dependency; Identity's Composer manifest is unaffected.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: componenta/di
-          ref: 2361c398fc938108de67df8ec6a723bf4c4648ff
-          path: .ci/di6
-          persist-credentials: false
       - name: Install isolated production consumer
         shell: bash
         run: |
           set -euo pipefail
           workspace="$(mktemp -d "$RUNNER_TEMP/identity-consumer.XXXXXX")"
           trap 'rm -rf "$workspace"' EXIT
-          mkdir "$workspace/identity" "$workspace/di" "$workspace/consumer"
+          mkdir "$workspace/identity" "$workspace/consumer"
           git archive HEAD | tar -x -C "$workspace/identity"
           # The distributed package must contain only its runtime API and user documentation.
           diff -u <(printf '%s\n' LICENSE README.md README.ru.md composer.json src) \
@@ -98,24 +90,17 @@ jobs:
           test -f "$workspace/identity/LICENSE"
           test -f "$workspace/identity/composer.json"
           test -d "$workspace/identity/src"
-          git -C .ci/di6 rev-parse HEAD
-          git -C .ci/di6 archive HEAD | tar -x -C "$workspace/di"
           cat > "$workspace/consumer/composer.json" <<'JSON'
           {
             "require": {
-              "componenta/identity": "dev-main",
-              "componenta/di": "^6.0@dev"
+              "componenta/identity": "^1.2",
+              "componenta/di": "^6.0"
             },
             "repositories": {
               "identity": {
                 "type": "path",
                 "url": "../identity",
-                "options": {"symlink": false, "versions": {"componenta/identity": "dev-main"}}
-              },
-              "di6": {
-                "type": "path",
-                "url": "../di",
-                "options": {"symlink": false, "versions": {"componenta/di": "6.0.x-dev"}}
+                "options": {"symlink": false, "versions": {"componenta/identity": "1.2.0"}}
               }
             },
             "minimum-stability": "stable",
