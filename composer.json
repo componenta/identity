@@ -18,9 +18,6 @@
             "config-providers": [
                 "Componenta\\Identity\\ConfigProvider"
             ]
-        },
-        "branch-alias": {
-            "dev-fix/callback-dependency-baseline-2026-11-26": "1.1.x-dev"
         }
     },
     "require-dev": {
