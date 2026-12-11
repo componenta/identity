@@ -38,6 +38,8 @@ $restored->equals($id); // true
 | Type | Purpose |
 | --- | --- |
 | `IdentityInterface` | Stable UUID-based identity of a domain entity. |
+| `IdentityByIdentifierProviderInterface` | Lookup by an application-supplied identifier. |
+| `Identifier` | Shared validation of identifier input. |
 | `UuidInterface` | Minimal UUID contract: canonical text and value equality. |
 | `RfcUuidInterface` | Extends the minimal contract with bytes, version and variant. |
 | `ComparableUuidInterface` | Extends the minimal contract with optional value ordering. |
@@ -101,6 +103,12 @@ final readonly class Order implements IdentityInterface
 $order = new Order((new UuidFactory())->generate());
 $order->uuid->toString();
 ~~~
+
+`IdentityByIdentifierProviderInterface::findByIdentity()` resolves an
+application-supplied identifier and returns the matching identity or `null`.
+`Identifier::isValid()` accepts 1–320 bytes and rejects surrounding ASCII
+whitespace and ASCII control bytes. Accepted identifiers retain their original
+case and bytes.
 
 ## Ordering UUID values
 

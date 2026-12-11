@@ -38,6 +38,8 @@ $restored->equals($id); // true
 | Тип | Назначение |
 | --- | --- |
 | `IdentityInterface` | Постоянный идентификатор доменной сущности на основе UUID. |
+| `IdentityByIdentifierProviderInterface` | Поиск по идентификатору, который задаёт приложение. |
+| `Identifier` | Общая проверка входной строки идентификатора. |
 | `UuidInterface` | Минимальный контракт UUID: каноническое представление и равенство значений. |
 | `RfcUuidInterface` | Расширяет минимальный контракт свойствами байтов, версии и варианта. |
 | `ComparableUuidInterface` | Расширяет минимальный контракт необязательным упорядоченным сравнением. |
@@ -101,6 +103,12 @@ final readonly class Order implements IdentityInterface
 $order = new Order((new UuidFactory())->generate());
 $order->uuid->toString();
 ~~~
+
+`IdentityByIdentifierProviderInterface::findByIdentity()` возвращает сущность по
+идентификатору приложения или `null`, если сущность отсутствует.
+`Identifier::isValid()` принимает строки длиной от 1 до 320 байт и отклоняет
+пробельные символы ASCII по краям и управляющие байты ASCII. Допустимые
+идентификаторы сохраняют исходные байты и регистр.
 
 ## Упорядоченное сравнение UUID
 
