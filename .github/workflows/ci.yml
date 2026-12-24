@@ -90,11 +90,13 @@ jobs:
           test -f "$workspace/identity/LICENSE"
           test -f "$workspace/identity/composer.json"
           test -d "$workspace/identity/src"
+          # Exercise the published DI 6 floor. DI runs this same consumer against
+          # its release candidate, which depends on Identity via Caster.
           cat > "$workspace/consumer/composer.json" <<'JSON'
           {
             "require": {
               "componenta/identity": "^1.3",
-              "componenta/di": "^6.1"
+              "componenta/di": "^6.0"
             },
             "repositories": {
               "identity": {
