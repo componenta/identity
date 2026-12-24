@@ -19,3 +19,28 @@ it('validates lookup identifiers in bytes', function (string $identity, bool $va
     'embedded line break' => ["Alice\nSmith", false],
     'embedded DEL' => ["Alice\x7FSmith", false],
 ]);
+
+it('rejects exactly the ASCII control bytes inside an identifier even when PCRE is limited', function (): void {
+    $jit = ini_set('pcre.jit', '0');
+    $limit = ini_set('pcre.backtrack_limit', '0');
+    $rejected = [];
+
+    try {
+        for ($byte = 0; $byte <= 255; ++$byte) {
+            if (!Identifier::isValid('A' . chr($byte) . 'B')) {
+                $rejected[] = $byte;
+            }
+        }
+    } finally {
+        if ($limit !== false) {
+            ini_set('pcre.backtrack_limit', $limit);
+        }
+        if ($jit !== false) {
+            ini_set('pcre.jit', $jit);
+        }
+    }
+
+    expect($jit)->not->toBeFalse()
+        ->and($limit)->not->toBeFalse()
+        ->and($rejected)->toBe([...range(0, 31), 127]);
+});

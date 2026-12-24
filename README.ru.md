@@ -1,6 +1,6 @@
 # Componenta Identity
 
-Провайдер конфигурации поддерживает Componenta Config 3 и 4.
+Провайдер конфигурации поддерживает Componenta Config ^4.1.
 
 [English](README.md)
 
@@ -16,7 +16,7 @@ composer require componenta/identity
 
 - PHP 8.4 или новее в пределах ветки 8.x.
 - 64-разрядная среда PHP для генерации UUID.
-- `componenta/config ^3.0 || ^4.0`, устанавливается автоматически через Composer.
+- `componenta/config ^4.1`, устанавливается автоматически через Composer.
 
 Пакет не требует Ramsey UUID.
 

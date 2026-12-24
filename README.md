@@ -1,6 +1,6 @@
 # Componenta Identity
 
-The configuration provider supports Componenta Config 3 and 4.
+The configuration provider supports Componenta Config ^4.1.
 
 [Русский](README.ru.md)
 
@@ -16,7 +16,7 @@ Requirements:
 
 - PHP 8.4 or later within the 8.x series.
 - A 64-bit PHP runtime for UUID generation.
-- `componenta/config ^3.0 || ^4.0`, installed automatically by Composer.
+- `componenta/config ^4.1`, installed automatically by Composer.
 
 The package does not require Ramsey UUID.
 

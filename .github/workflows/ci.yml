@@ -93,14 +93,14 @@ jobs:
           cat > "$workspace/consumer/composer.json" <<'JSON'
           {
             "require": {
-              "componenta/identity": "^1.2",
-              "componenta/di": "^6.0"
+              "componenta/identity": "^1.3",
+              "componenta/di": "^6.1"
             },
             "repositories": {
               "identity": {
                 "type": "path",
                 "url": "../identity",
-                "options": {"symlink": false, "versions": {"componenta/identity": "1.2.0"}}
+                "options": {"symlink": false, "versions": {"componenta/identity": "1.3.0"}}
               }
             },
             "minimum-stability": "stable",
