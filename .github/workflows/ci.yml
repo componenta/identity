@@ -59,6 +59,13 @@ jobs:
       - run: composer test:mutation
         env:
           XDEBUG_MODE: coverage
+      - name: Retain verified mutation counts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: identity-mutation-report
+          path: tests/Quality/mutation-report.json
+          if-no-files-found: error
 
   consumer:
     name: Production consumer with DI 6 (PHP ${{ matrix.php }})

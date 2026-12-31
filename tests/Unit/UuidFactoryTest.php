@@ -33,10 +33,10 @@ it('generates the version configured at construction', function (UuidGenerationV
         ->and($uuid->version)->toBe($expected)
         ->and($uuid->variant)->toBe(UuidVariant::Rfc);
 })->with([
-    [UuidGenerationVersion::V1, 1],
-    [UuidGenerationVersion::V4, 4],
-    [UuidGenerationVersion::V6, 6],
-    [UuidGenerationVersion::V7, 7],
+    fn () => [UuidGenerationVersion::V1, 1],
+    fn () => [UuidGenerationVersion::V4, 4],
+    fn () => [UuidGenerationVersion::V6, 6],
+    fn () => [UuidGenerationVersion::V7, 7],
 ]);
 
 it('uses UUIDv7 by default', function (): void {

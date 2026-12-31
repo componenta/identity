@@ -75,10 +75,10 @@ it('represents Nil, Max and reserved bit patterns without inventing a supported 
         ->and($uuid->version)->toBe($version)
         ->and(Uuid::fromBytes($uuid->bytes)->toString())->toBe($text);
 })->with([
-    'Nil' => ['00000000-0000-0000-0000-000000000000', UuidVariant::Ncs, 0],
-    'Max' => ['ffffffff-ffff-ffff-ffff-ffffffffffff', UuidVariant::Future, 15],
-    'Microsoft' => ['00000000-0000-7000-c000-000000000000', UuidVariant::Microsoft, 7],
-    'unassigned RFC version' => ['00000000-0000-f000-b000-000000000000', UuidVariant::Rfc, 15],
+    'Nil' => fn () => ['00000000-0000-0000-0000-000000000000', UuidVariant::Ncs, 0],
+    'Max' => fn () => ['ffffffff-ffff-ffff-ffff-ffffffffffff', UuidVariant::Future, 15],
+    'Microsoft' => fn () => ['00000000-0000-7000-c000-000000000000', UuidVariant::Microsoft, 7],
+    'unassigned RFC version' => fn () => ['00000000-0000-f000-b000-000000000000', UuidVariant::Rfc, 15],
 ]);
 
 it('preserves every variant octet and version nibble in the 128-bit representation', function (): void {
@@ -147,7 +147,7 @@ it('rejects inconsistent serialized fields', function (string $field, mixed $rep
 })->with([
     'version mismatch' => ['version', 4],
     'short bytes' => ['bytes', 'short'],
-    'variant mismatch' => ['variant', UuidVariant::Ncs],
+    'variant mismatch' => fn () => ['variant', UuidVariant::Ncs],
     'invalid byte type' => ['bytes', 123],
     'invalid version type' => ['version', '7'],
 ]);
@@ -254,8 +254,8 @@ it('preserves the public variant enum backing values', function (UuidVariant $va
     expect($variant->value)->toBe($value)
         ->and(UuidVariant::from($value))->toBe($variant);
 })->with([
-    [UuidVariant::Ncs, 0],
-    [UuidVariant::Rfc, 1],
-    [UuidVariant::Microsoft, 2],
-    [UuidVariant::Future, 3],
+    fn () => [UuidVariant::Ncs, 0],
+    fn () => [UuidVariant::Rfc, 1],
+    fn () => [UuidVariant::Microsoft, 2],
+    fn () => [UuidVariant::Future, 3],
 ]);

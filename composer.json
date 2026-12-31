@@ -48,7 +48,8 @@
         "test:mutation": [
             "Composer\\Config::disableProcessTimeout",
             "@php -d opcache.enable_cli=0 tests/Quality/mutate.php --configuration=phpunit.mutation.xml --mutate --everything --no-cache"
-        ]
+        ],
+        "test:mutation:diagnostic": "@test:mutation --diagnostic"
     },
     "config": {
         "sort-packages": true,

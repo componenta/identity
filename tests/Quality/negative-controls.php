@@ -113,6 +113,9 @@ try {
     foreach ($controls as [$label, $file, $from, $to, $configuration, $filter]) {
         $path = $source . '/' . $file;
         $original = file_get_contents($path);
+        if (is_string($original) && str_contains($original, "\r\n")) {
+            $from = str_replace("\n", "\r\n", $from);
+        }
         if (!is_string($original) || substr_count($original, $from) !== 1) {
             throw new RuntimeException('Negative control needs review: ' . $label);
         }

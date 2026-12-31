@@ -295,7 +295,11 @@ composer stress
 
 `composer check` runs PHPStan and the regular and controlled Pest suites. `composer stress` runs collision and ordering samples, including fork tests when PCNTL is available. These samples are not proof of global uniqueness.
 
-For additional test diagnostics, run `composer test:negative` on a system with PCNTL or `XDEBUG_MODE=coverage composer test:mutation` with Xdebug enabled for coverage.
+Run `composer test:negative` on a system with PCNTL. With Xdebug enabled, `XDEBUG_MODE=coverage composer test:mutation` requires a complete report and at least 90% confirmed detections across all generated mutations. Only verified assertion failures and test errors count as detections. Surviving, uncovered and unverified mutations stay in the denominator.
+
+Pest cannot select tests for some declarations from line coverage. The runner executes these mutations separately with the same deterministic suite and records their original count in `initially_uncovered`. Use the verified JSON summary for acceptance. The Pest score describes only its first pass.
+
+`composer test:mutation:diagnostic` uses the same checks but allows inspection of incomplete or below-threshold runs. Both modes reject runs without verified worker results and write `tests/Quality/mutation-report.json` when the suite finishes. CI retains this report.
 
 ## License
 

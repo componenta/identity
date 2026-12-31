@@ -38,14 +38,14 @@ it('uses the exact relative order of the unsigned 128-bit values', function (str
         ->and($b->compareTo($a))->toBe($reverse)
         ->and($a->equals($b))->toBe($expected === ComparisonResult::Equal);
 })->with([
-    'equal distinct objects' => ['018f6d5d-3f7a-7a9b-8c2f-123456789abc', '018F6D5D-3F7A-7A9B-8C2F-123456789ABC', ComparisonResult::Equal],
-    'Nil before Max' => ['00000000-0000-0000-0000-000000000000', 'ffffffff-ffff-ffff-ffff-ffffffffffff', ComparisonResult::Less],
-    'Max after Nil' => ['ffffffff-ffff-ffff-ffff-ffffffffffff', '00000000-0000-0000-0000-000000000000', ComparisonResult::Greater],
-    'last byte' => ['018f6d5d-3f7a-7a9b-8c2f-123456789abc', '018f6d5d-3f7a-7a9b-8c2f-123456789abd', ComparisonResult::Less],
-    'unsigned high bit' => ['7fffffff-ffff-ffff-ffff-ffffffffffff', '80000000-0000-0000-0000-000000000000', ComparisonResult::Less],
-    'version bits participate in value ordering' => ['018f6d5d-3f7a-4a9b-8c2f-123456789abc', '018f6d5d-3f7a-7a9b-8c2f-123456789abc', ComparisonResult::Less],
-    'variant bits participate in value ordering' => ['00000000-0000-7000-8000-000000000000', '00000000-0000-7000-c000-000000000000', ComparisonResult::Less],
-    'v1 order is not chronological across the low timestamp wrap' => ['ffffffff-0000-1000-8000-000000000000', '00000000-0001-1000-8000-000000000000', ComparisonResult::Greater],
+    'equal distinct objects' => fn () => ['018f6d5d-3f7a-7a9b-8c2f-123456789abc', '018F6D5D-3F7A-7A9B-8C2F-123456789ABC', ComparisonResult::Equal],
+    'Nil before Max' => fn () => ['00000000-0000-0000-0000-000000000000', 'ffffffff-ffff-ffff-ffff-ffffffffffff', ComparisonResult::Less],
+    'Max after Nil' => fn () => ['ffffffff-ffff-ffff-ffff-ffffffffffff', '00000000-0000-0000-0000-000000000000', ComparisonResult::Greater],
+    'last byte' => fn () => ['018f6d5d-3f7a-7a9b-8c2f-123456789abc', '018f6d5d-3f7a-7a9b-8c2f-123456789abd', ComparisonResult::Less],
+    'unsigned high bit' => fn () => ['7fffffff-ffff-ffff-ffff-ffffffffffff', '80000000-0000-0000-0000-000000000000', ComparisonResult::Less],
+    'version bits participate in value ordering' => fn () => ['018f6d5d-3f7a-4a9b-8c2f-123456789abc', '018f6d5d-3f7a-7a9b-8c2f-123456789abc', ComparisonResult::Less],
+    'variant bits participate in value ordering' => fn () => ['00000000-0000-7000-8000-000000000000', '00000000-0000-7000-c000-000000000000', ComparisonResult::Less],
+    'v1 order is not chronological across the low timestamp wrap' => fn () => ['ffffffff-0000-1000-8000-000000000000', '00000000-0001-1000-8000-000000000000', ComparisonResult::Greater],
 ]);
 
 it('compares every unsigned byte at every position before considering subsequent bytes', function (int $position): void {
@@ -79,10 +79,10 @@ it('compares UUIDs from other implementations of the minimal contract', function
     expect($uuid->compareTo($operand))->toBe($expected)
         ->and($uuid->equals($operand))->toBe($expected === ComparisonResult::Equal);
 })->with([
-    'smaller' => ['00000000-0000-0000-0000-000000000000', ComparisonResult::Greater],
-    'same canonical value' => ['018f6d5d-3f7a-7a9b-8c2f-123456789abc', ComparisonResult::Equal],
-    'same value in uppercase for consistency with equals' => ['018F6D5D-3F7A-7A9B-8C2F-123456789ABC', ComparisonResult::Equal],
-    'greater' => ['018f6d5d-3f7a-7a9b-8c2f-123456789abd', ComparisonResult::Less],
+    'smaller' => fn () => ['00000000-0000-0000-0000-000000000000', ComparisonResult::Greater],
+    'same canonical value' => fn () => ['018f6d5d-3f7a-7a9b-8c2f-123456789abc', ComparisonResult::Equal],
+    'same value in uppercase for consistency with equals' => fn () => ['018F6D5D-3F7A-7A9B-8C2F-123456789ABC', ComparisonResult::Equal],
+    'greater' => fn () => ['018f6d5d-3f7a-7a9b-8c2f-123456789abd', ComparisonResult::Less],
 ]);
 
 it('compares other RFC implementations by their UUID value', function (): void {

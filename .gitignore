@@ -2,3 +2,4 @@
 /.phpunit.cache/
 /.pest/
 /.pest.cache/
+/tests/Quality/mutation-report.json
